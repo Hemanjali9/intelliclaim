@@ -57,3 +57,5 @@ venv/
 
 *.db
 uploads/
+
+.vscode/
