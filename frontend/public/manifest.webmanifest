@@ -1,0 +1,18 @@
+{
+  "name": "IntelliClaim AI — Expense Claim Auditor",
+  "short_name": "IntelliClaim AI",
+  "description": "AI-powered role-based expense claim management, automatic receipt OCR, auditing, and Finance approval platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#7776C7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

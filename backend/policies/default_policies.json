@@ -1,0 +1,122 @@
+[
+  {
+    "policy_id": "P1",
+    "name": "Submission Window",
+    "description": "Claims must be submitted within 30 days of the expense date. Later claims require manager approval.",
+    "category": "General",
+    "rule_type": "date_window",
+    "conditions": {"field": "submission_delay_days"},
+    "parameters": {"max_days": 30, "unit": "days", "action_on_exceed": "Needs Info"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P2",
+    "name": "Receipt Requirement & No-Receipt Monthly Cap",
+    "description": "Receipts are required for expenses above ₹200. Items of ₹200 or less may be claimed without a receipt, up to ₹1,000 per employee per month in total.",
+    "category": "General",
+    "rule_type": "receipt_threshold",
+    "conditions": {"requires_receipt_above": 200},
+    "parameters": {"receipt_required_above": 200, "no_receipt_monthly_cap": 1000, "unit": "INR"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P3",
+    "name": "Hotel Accommodation Limits",
+    "description": "Per-night limit excluding GST: Tier 1 ₹5,500, Tier 2 ₹4,000, Tier 3 ₹2,500. Invoice must show Company GSTIN and Employee name.",
+    "category": "Hotel",
+    "rule_type": "amount_per_night",
+    "conditions": {"category": "Hotel", "gst_exclusive": true, "required_fields": ["company_gstin", "employee_name"]},
+    "parameters": {"tier_1": 5500, "tier_2": 4000, "tier_3": 2500, "unit": "INR/night excl GST"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P4",
+    "name": "Meals While Travelling",
+    "description": "Daily meal allowance (incl. GST): Tier 1 ₹1,000, Tier 2 ₹800, Tier 3 ₹600. Aggregated per employee per day. Separate breakfast not reimbursable if hotel includes breakfast.",
+    "category": "Meals",
+    "rule_type": "amount_per_day",
+    "conditions": {"category": "Meals", "gst_inclusive": true, "block_duplicate_breakfast": true},
+    "parameters": {"tier_1": 1000, "tier_2": 800, "tier_3": 600, "unit": "INR/day"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P5",
+    "name": "Client Meals",
+    "description": "Actuals up to ₹1,500 per head (incl. GST). Above that requires written manager approval. Attendee names and business purpose required.",
+    "category": "Client Meals",
+    "rule_type": "amount_per_head",
+    "conditions": {"category": "Client Meals", "gst_inclusive": true, "required_fields": ["attendees", "business_purpose"]},
+    "parameters": {"per_head_limit": 1500, "unit": "INR"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P6",
+    "name": "Local Travel",
+    "description": "Maximum ₹1,500 per day (incl. GST) within a city (cab, auto, metro, ride-hailing, airport transfers).",
+    "category": "Local Travel",
+    "rule_type": "amount_per_day",
+    "conditions": {"category": "Local Travel", "gst_inclusive": true},
+    "parameters": {"daily_limit": 1500, "unit": "INR/day"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P7",
+    "name": "Intercity Travel",
+    "description": "Allowed: Economy-class air, Train up to 2nd AC. Flight tickets above ₹10,000 require a prior approval reference.",
+    "category": "Intercity Travel",
+    "rule_type": "travel_class_and_preapproval",
+    "conditions": {"category": "Intercity Travel", "allowed_flight_classes": ["economy"], "allowed_train_classes": ["2nd ac", "2ac", "3rd ac", "3ac", "sleeper", "chair car", "cc"]},
+    "parameters": {"flight_preapproval_above": 10000, "unit": "INR"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P8",
+    "name": "Laundry",
+    "description": "Allowed only for trips longer than 3 nights. Maximum ₹400 per day.",
+    "category": "Laundry",
+    "rule_type": "trip_duration_and_daily_cap",
+    "conditions": {"category": "Laundry"},
+    "parameters": {"min_nights_exceeded": 3, "daily_limit": 400, "unit": "INR/day"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P9",
+    "name": "Not Reimbursable Items",
+    "description": "Alcohol, tobacco, minibar, in-room entertainment, fines, penalties, and personal purchases are not reimbursable.",
+    "category": "Not Reimbursable",
+    "rule_type": "prohibited_items",
+    "conditions": {"keywords": ["alcohol", "beer", "wine", "whisky", "vodka", "rum", "liquor", "bar", "tobacco", "cigarette", "cigar", "minibar", "in-room entertainment", "pay-per-view", "movie", "fine", "penalty", "challan", "personal"]},
+    "parameters": {"outcome": "Not Reimbursable"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P10",
+    "name": "Duplicate Detection",
+    "description": "The same bill number cannot be claimed twice. The same vendor, date, and amount cannot be claimed twice.",
+    "category": "General",
+    "rule_type": "duplicate_check",
+    "conditions": {"check_bill_number": true, "check_vendor_date_amount": true, "check_image_hash": true},
+    "parameters": {"phash_max_distance": 8},
+    "is_active": true
+  },
+  {
+    "policy_id": "P11",
+    "name": "Business Purpose",
+    "description": "Every claim must name a trip, client, or project.",
+    "category": "General",
+    "rule_type": "missing_required_field",
+    "conditions": {"required_fields": ["trip_or_project_or_client"]},
+    "parameters": {"outcome": "Needs Info"},
+    "is_active": true
+  },
+  {
+    "policy_id": "P12",
+    "name": "Approval Thresholds",
+    "description": "Manager approval is required for every claim. Claims above ₹25,000 per employee per month also require finance-head approval.",
+    "category": "General",
+    "rule_type": "monthly_approval_threshold",
+    "conditions": {"require_manager_approval": true},
+    "parameters": {"finance_head_above": 25000, "unit": "INR/employee/month"},
+    "is_active": true
+  }
+]

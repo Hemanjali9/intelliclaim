@@ -1,0 +1,7 @@
+[
+  {"code": "TR-101", "type": "Trip", "name": "Client workshop", "city": "Hyderabad", "start_date": "2026-12-07", "end_date": "2026-12-09", "employee_id": "E001"},
+  {"code": "TR-102", "type": "Trip", "name": "Go-live support", "city": "Pune", "start_date": "2026-12-10", "end_date": "2026-12-11", "employee_id": "E002"},
+  {"code": "TR-103", "type": "Trip", "name": "Site audit", "city": "Nagpur", "start_date": "2026-12-14", "end_date": "2026-12-15", "employee_id": "E003"},
+  {"code": "PR-201", "type": "Project", "name": "Retail analytics", "city": "Hyderabad", "start_date": "2026-10-01", "end_date": "2027-03-31", "employee_id": "E004"},
+  {"code": "CL-301", "type": "Client", "name": "Kaveri Infrastructure", "city": "Chennai", "start_date": "2026-12-01", "end_date": "2026-12-31", "employee_id": "E005"}
+]

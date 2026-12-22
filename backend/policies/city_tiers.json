@@ -1,0 +1,17 @@
+{
+  "tier_1": ["Mumbai", "Delhi NCR", "Bengaluru", "Hyderabad", "Chennai", "Kolkata"],
+  "tier_2": ["Pune", "Ahmedabad", "Jaipur", "Visakhapatnam", "Kochi", "Lucknow", "Chandigarh"],
+  "aliases": {
+    "delhi": "Delhi NCR",
+    "new delhi": "Delhi NCR",
+    "gurgaon": "Delhi NCR",
+    "gurugram": "Delhi NCR",
+    "noida": "Delhi NCR",
+    "bangalore": "Bengaluru",
+    "vizag": "Visakhapatnam",
+    "cochin": "Kochi",
+    "calcutta": "Kolkata",
+    "bombay": "Mumbai",
+    "madras": "Chennai"
+  }
+}

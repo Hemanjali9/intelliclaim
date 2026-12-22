@@ -1,0 +1,7 @@
+{
+  "include": ["backend", "scripts"],
+  "exclude": ["**/node_modules", "**/__pycache__", "frontend/dist", ".pytest_cache"],
+  "extraPaths": ["backend"],
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "off"
+}
