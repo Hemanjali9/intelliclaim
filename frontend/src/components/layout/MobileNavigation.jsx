@@ -3,12 +3,12 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { LogOut, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
-import { EMPLOYEE_NAV, FINANCE_NAV } from "./Sidebar";
+import { EMPLOYEE_NAV, MANAGER_NAV, FINANCE_NAV } from "./Sidebar";
 
 export default function MobileNavigation({ drawerOpen, onCloseDrawer }) {
-  const { isFinance, logout } = useAuth();
+  const { isFinance, isManager, logout } = useAuth();
   const navigate = useNavigate();
-  const items = isFinance ? FINANCE_NAV : EMPLOYEE_NAV;
+  const items = isFinance ? FINANCE_NAV : isManager ? MANAGER_NAV : EMPLOYEE_NAV;
 
   const handleLogout = async () => {
     onCloseDrawer();

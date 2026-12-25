@@ -14,6 +14,7 @@ import {
   BarChart3,
   Settings,
   Clock,
+  Users,
   Sparkles,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -40,12 +41,19 @@ const FINANCE_NAV = [
   { to: "/finance/profile", label: "My Profile", icon: User },
 ];
 
-export { EMPLOYEE_NAV, FINANCE_NAV };
+const MANAGER_NAV = [
+  { to: "/manager/dashboard", label: "Manager Dashboard", icon: LayoutDashboard },
+  { to: "/manager/claims", label: "Team Claims", icon: Users },
+  { to: "/manager/notifications", label: "Notifications", icon: Bell },
+  { to: "/manager/profile", label: "My Profile", icon: User },
+];
+
+export { EMPLOYEE_NAV, MANAGER_NAV, FINANCE_NAV };
 
 export default function Sidebar() {
-  const { user, isFinance, logout } = useAuth();
+  const { user, isFinance, isManager, logout } = useAuth();
   const navigate = useNavigate();
-  const items = isFinance ? FINANCE_NAV : EMPLOYEE_NAV;
+  const items = isFinance ? FINANCE_NAV : isManager ? MANAGER_NAV : EMPLOYEE_NAV;
 
   const handleLogout = async () => {
     await logout();
@@ -61,7 +69,7 @@ export default function Sidebar() {
         <div className="min-w-0">
           <p className="text-sm font-bold text-[#273044] truncate">IntelliClaim AI</p>
           <p className="text-[11px] text-[#788195] truncate">
-            {isFinance ? "Finance Executive" : "Employee Portal"}
+            {isFinance ? "Finance Executive" : isManager ? "Manager Portal" : "Employee Portal"}
           </p>
         </div>
       </div>

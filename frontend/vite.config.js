@@ -15,11 +15,11 @@ export default defineConfig({
     },
   },
   server: {
-    host: "127.0.0.1",
+    host: "localhost",
     port: 5173,
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:5000",
+        target: process.env.VITE_API_BASE_URL || "http://127.0.0.1:5000",
         changeOrigin: true,
         configure: (proxy) => {
           proxy.on("error", (_err, _req, res) => {
@@ -28,7 +28,7 @@ export default defineConfig({
               res.end(
                 JSON.stringify({
                   error:
-                    "Cannot reach Flask backend server (http://127.0.0.1:5000). Please start the backend and retry.",
+                    "Cannot reach Flask backend server via Vite dev proxy. Please start the backend on port 5000 and retry.",
                 })
               );
             }

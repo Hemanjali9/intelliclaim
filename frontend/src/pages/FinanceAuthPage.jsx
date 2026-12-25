@@ -14,10 +14,9 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { authService } from "../services/authService";
-import GoogleSignInButton from "../components/auth/GoogleSignInButton";
 
 export default function FinanceAuthPage() {
-  const { loginFinance, loginWithGoogle, authNotice, setAuthNotice } = useAuth();
+  const { loginFinance, authNotice, setAuthNotice } = useAuth();
   const navigate = useNavigate();
 
   const [tab, setTab] = useState("login"); // login | register
@@ -179,21 +178,6 @@ export default function FinanceAuthPage() {
               >
                 {submitting ? "Signing in..." : "Login as Finance Executive"}
               </button>
-              <GoogleSignInButton
-                disabled={submitting}
-                onCredential={async (cred) => {
-                  setError("");
-                  setSubmitting(true);
-                  try {
-                    const res = await loginWithGoogle(cred, "FINANCE_EXECUTIVE", regForm.invite_code, true);
-                    navigate(res.redirect_to || "/finance/dashboard", { replace: true });
-                  } catch (err) {
-                    setError(err.message || "Google sign-in failed.");
-                  } finally {
-                    setSubmitting(false);
-                  }
-                }}
-              />
             </form>
           ) : (
             <form onSubmit={handleRegister} className="space-y-3">

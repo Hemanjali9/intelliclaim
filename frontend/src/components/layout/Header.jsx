@@ -7,7 +7,7 @@ import { notificationService } from "../../services/authService";
 
 export default function Header({ onOpenDrawer }) {
   const { lang, setLang } = useLanguage();
-  const { user, isFinance, logout } = useAuth();
+  const { user, isFinance, isManager, logout } = useAuth();
   const navigate = useNavigate();
   const [unread, setUnread] = useState(0);
 
@@ -36,8 +36,16 @@ export default function Header({ onOpenDrawer }) {
     .slice(0, 2)
     .toUpperCase();
 
-  const notifPath = isFinance ? "/finance/notifications" : "/employee/notifications";
-  const profilePath = isFinance ? "/finance/profile" : "/employee/profile";
+  const notifPath = isFinance
+    ? "/finance/notifications"
+    : isManager
+    ? "/manager/notifications"
+    : "/employee/notifications";
+  const profilePath = isFinance
+    ? "/finance/profile"
+    : isManager
+    ? "/manager/profile"
+    : "/employee/profile";
 
   const handleLogout = async () => {
     await logout();
@@ -69,7 +77,7 @@ export default function Header({ onOpenDrawer }) {
           <p className="text-xs text-[#788195] font-medium">
             Meridian Services Pvt Ltd •{" "}
             <span className="text-[#7776C7] font-semibold">
-              {isFinance ? "Finance Executive Workspace" : "Employee Expense Workspace"}
+              {isFinance ? "Finance Executive Workspace" : isManager ? "Manager Review Workspace" : "Employee Expense Workspace"}
             </span>
           </p>
         </div>
@@ -111,7 +119,7 @@ export default function Header({ onOpenDrawer }) {
             </div>
             <div className="text-xs leading-tight">
               <p className="font-semibold text-[#273044]">{user?.full_name || "User"}</p>
-              <p className="text-[#788195]">{isFinance ? "Finance Exec" : "Employee"}</p>
+              <p className="text-[#788195]">{isFinance ? "Finance Exec" : isManager ? "Manager" : "Employee"}</p>
             </div>
           </Link>
 

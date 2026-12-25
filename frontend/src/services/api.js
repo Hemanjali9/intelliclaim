@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
 const TOKEN_KEY = "intelliclaim_access_token";
 const REFRESH_KEY = "intelliclaim_refresh_token";
 
@@ -37,6 +37,10 @@ api.interceptors.request.use((config) => {
     config.headers = config.headers || {};
     config.headers.Authorization = `Bearer ${token}`;
   }
+  // Never manually force Content-Type on FormData; browser must set multipart boundary.
+  if (typeof FormData !== "undefined" && config.data instanceof FormData && config.headers) {
+    delete config.headers["Content-Type"];
+  }
   return config;
 });
 
@@ -47,7 +51,10 @@ api.interceptors.response.use(
     const url = error?.config?.url || "";
     const op = url ? `${method} ${url}` : method;
     const status = error?.response?.status;
-    const isNetwork = !error?.response;
+    const isTimeout =
+      error?.code === "ECONNABORTED" ||
+      String(error?.message || "").toLowerCase().includes("timeout");
+    const isNetwork = !error?.response && !isTimeout;
     const backendMsg =
       typeof error?.response?.data === "object" && error?.response?.data?.error
         ? error.response.data.error
@@ -62,9 +69,12 @@ api.interceptors.response.use(
       );
     }
 
+    const targetLabel = API_BASE_URL || "the API server (via dev proxy)";
     let message;
-    if (isNetwork) {
-      message = `Cannot reach backend server (127.0.0.1:5000) during ${op}. Please ensure the Flask backend is running.`;
+    if (isTimeout) {
+      message = `Request timed out during ${op}. Receipt OCR/AI processing is taking longer than expected — please retry.`;
+    } else if (isNetwork) {
+      message = `Cannot reach ${targetLabel} during ${op}. Ensure the Flask backend is running and CORS allows this origin.`;
     } else if (backendMsg) {
       message = backendMsg;
     } else if (status === 500) {
@@ -78,6 +88,8 @@ api.interceptors.response.use(
     const wrapped = new Error(message);
     wrapped.status = status;
     wrapped.operation = op;
+    wrapped.isTimeout = isTimeout;
+    wrapped.isNetwork = isNetwork;
     return Promise.reject(wrapped);
   }
 );

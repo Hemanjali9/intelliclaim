@@ -11,6 +11,9 @@ import Skeleton from "./components/common/Skeleton";
 
 const RoleSelectionPage = lazy(() => import("./pages/RoleSelectionPage"));
 const EmployeeAuthPage = lazy(() => import("./pages/EmployeeAuthPage"));
+const ManagerAuthPage = lazy(() => import("./pages/ManagerAuthPage"));
+const ManagerDashboardPage = lazy(() => import("./pages/ManagerDashboardPage"));
+const ManagerClaimReviewPage = lazy(() => import("./pages/ManagerClaimReviewPage"));
 const FinanceAuthPage = lazy(() => import("./pages/FinanceAuthPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const EmployeeDashboardPage = lazy(() => import("./pages/EmployeeDashboardPage"));
@@ -55,6 +58,7 @@ export default function App() {
                 <Routes>
                   <Route path="/" element={<RootRoute />} />
                   <Route path="/employee/auth" element={<EmployeeAuthPage />} />
+                  <Route path="/manager/auth" element={<ManagerAuthPage />} />
                   <Route path="/finance/auth" element={<FinanceAuthPage />} />
                   <Route path="/login" element={<Navigate to="/" replace />} />
                   <Route
@@ -113,6 +117,48 @@ export default function App() {
                     path="/employee/profile"
                     element={
                       <AuthenticatedShell allowedRoles={["EMPLOYEE", "FINANCE_EXECUTIVE"]}>
+                        <ProfilePage />
+                      </AuthenticatedShell>
+                    }
+                  />
+
+                  {/* Manager Routes */}
+                  <Route
+                    path="/manager/dashboard"
+                    element={
+                      <AuthenticatedShell allowedRoles={["MANAGER", "FINANCE_EXECUTIVE"]}>
+                        <ManagerDashboardPage />
+                      </AuthenticatedShell>
+                    }
+                  />
+                  <Route
+                    path="/manager/claims"
+                    element={
+                      <AuthenticatedShell allowedRoles={["MANAGER", "FINANCE_EXECUTIVE"]}>
+                        <ManagerDashboardPage />
+                      </AuthenticatedShell>
+                    }
+                  />
+                  <Route
+                    path="/manager/claims/:claimId"
+                    element={
+                      <AuthenticatedShell allowedRoles={["MANAGER", "FINANCE_EXECUTIVE"]}>
+                        <ManagerClaimReviewPage />
+                      </AuthenticatedShell>
+                    }
+                  />
+                  <Route
+                    path="/manager/notifications"
+                    element={
+                      <AuthenticatedShell allowedRoles={["MANAGER", "FINANCE_EXECUTIVE"]}>
+                        <NotificationsPage />
+                      </AuthenticatedShell>
+                    }
+                  />
+                  <Route
+                    path="/manager/profile"
+                    element={
+                      <AuthenticatedShell allowedRoles={["MANAGER", "FINANCE_EXECUTIVE"]}>
                         <ProfilePage />
                       </AuthenticatedShell>
                     }

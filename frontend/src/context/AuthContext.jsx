@@ -70,11 +70,11 @@ export function AuthProvider({ children }) {
   const loginEmployee = async (identifier, password, remember = true) =>
     _applyLogin(await authService.employeeLogin(identifier, password), remember);
 
+  const loginManager = async (identifier, password, remember = true) =>
+    _applyLogin(await authService.managerLogin(identifier, password), remember);
+
   const loginFinance = async (email, password, remember = true) =>
     _applyLogin(await authService.financeLogin(email, password), remember);
-
-  const loginWithGoogle = async (credential, portal, inviteCode = "", remember = true) =>
-    _applyLogin(await authService.googleAuth(credential, portal, inviteCode), remember);
 
   const updateProfile = async (payload) => {
     const res = await authService.updateProfile(payload);
@@ -83,8 +83,13 @@ export function AuthProvider({ children }) {
   };
 
   const isFinance = user?.role === "FINANCE_EXECUTIVE";
+  const isManager = user?.role === "MANAGER";
   const isEmployee = user?.role === "EMPLOYEE";
-  const homePath = isFinance ? "/finance/dashboard" : "/employee/dashboard";
+  const homePath = isFinance
+    ? "/finance/dashboard"
+    : isManager
+    ? "/manager/dashboard"
+    : "/employee/dashboard";
 
   return (
     <AuthContext.Provider
@@ -95,12 +100,13 @@ export function AuthProvider({ children }) {
         setAuthNotice,
         isAuthenticated: Boolean(user),
         isFinance,
+        isManager,
         isEmployee,
         homePath,
         login,
         loginEmployee,
+        loginManager,
         loginFinance,
-        loginWithGoogle,
         logout,
         refreshUser,
         updateProfile,

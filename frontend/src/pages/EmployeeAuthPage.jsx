@@ -13,10 +13,9 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { authService } from "../services/authService";
-import GoogleSignInButton from "../components/auth/GoogleSignInButton";
 
 export default function EmployeeAuthPage() {
-  const { loginEmployee, loginWithGoogle, authNotice, setAuthNotice } = useAuth();
+  const { loginEmployee, authNotice, setAuthNotice } = useAuth();
   const navigate = useNavigate();
 
   const [tab, setTab] = useState("login"); // login | register
@@ -193,21 +192,6 @@ export default function EmployeeAuthPage() {
               >
                 {submitting ? "Signing in..." : "Login as Employee"}
               </button>
-              <GoogleSignInButton
-                disabled={submitting}
-                onCredential={async (cred) => {
-                  setError("");
-                  setSubmitting(true);
-                  try {
-                    const res = await loginWithGoogle(cred, "EMPLOYEE", "", remember);
-                    navigate(res.redirect_to || "/employee/dashboard", { replace: true });
-                  } catch (err) {
-                    setError(err.message || "Google sign-in failed.");
-                  } finally {
-                    setSubmitting(false);
-                  }
-                }}
-              />
               <p className="text-center text-xs text-[#788195] pt-1">
                 New employee?{" "}
                 <button
